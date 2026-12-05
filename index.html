@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VPN 互动学习站 - 从零掌握虚拟专用网络</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">🔒</span>
+        <span class="logo-text">VPN 学习站</span>
+      </div>
+      <nav class="main-nav">
+        <a href="#intro" class="nav-link active">介绍</a>
+        <a href="#how" class="nav-link">原理</a>
+        <a href="#tunnel" class="nav-link">隧道</a>
+        <a href="#protocols" class="nav-link">协议</a>
+        <a href="#quiz" class="nav-link">测验</a>
+        <a href="#tips" class="nav-link">建议</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" title="切换主题">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 介绍 -->
+    <section id="intro" class="section hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>掌握 VPN 完整知识</h1>
+          <p class="subtitle">互动学习 · 图文并茂 · 语音讲解 · 实战理解</p>
+          <div class="audio-player">
+            <button class="play-btn" data-audio="audio/intro.mp3">▶ 播放介绍语音</button>
+            <span class="audio-status"></span>
+          </div>
+          <div class="hero-image">
+            <img src="media/2e878acf-417f-4a10-98e4-88073f680cf3.jpg" alt="VPN 加密隧道示意图" loading="lazy">
+          </div>
+        </div>
+        <div class="info-cards">
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>什么是 VPN？</h3>
+            <p>虚拟专用网络（Virtual Private Network）在公共网络上建立加密隧道，让你的设备与远程服务器安全通信。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>核心作用</h3>
+            <p>隐藏真实 IP、加密流量内容、绕过地理限制、保护公共 Wi-Fi 下的安全。</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📡</div>
+            <h3>工作本质</h3>
+            <p>数据先加密再封装，通过隧道到达 VPN 服务器，服务器再以自身身份转发请求。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原理 -->
+    <section id="how" class="section">
+      <div class="container">
+        <h2>VPN 如何工作？</h2>
+        <div class="audio-player">
+          <button class="play-btn" data-audio="audio/how-it-works.mp3">▶ 播放原理讲解</button>
+          <span class="audio-status"></span>
+        </div>
+        <div class="diagram-box">
+          <img src="media/d87d1653-3548-484e-a9fc-73345bfaa69f.jpg" alt="VPN 工作步骤图" class="responsive-img">
+        </div>
+        <div class="steps">
+          <div class="step" data-step="1">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h3>连接与握手</h3>
+              <p>你的设备（客户端）向 VPN 服务器发起连接请求。双方通过认证协议验证身份，确保不是假冒服务器。</p>
+            </div>
+          </div>
+          <div class="step" data-step="2">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>密钥协商</h3>
+              <p>使用密钥交换算法（如 Diffie-Hellman 或 Curve25519）生成临时会话密钥。这些密钥只在本次连接中使用，实现前向保密。</p>
+            </div>
+          </div>
+          <div class="step" data-step="3">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>加密与封装</h3>
+              <p>原始数据包被加密，然后整体装入新的外层数据包。外层包的目的地址是 VPN 服务器，内层内容对中间人不可读。</p>
+            </div>
+          </div>
+          <div class="step" data-step="4">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h3>转发与返回</h3>
+              <p>服务器解密后转发请求到目标网站。网站回复返回服务器，再加密送回你的设备。全程你的真实 IP 被隐藏。</p>
+            </div>
+          </div>
+        </div>
+        <div class="interactive-demo">
+          <h3>互动演示：点击按钮看数据流动</h3>
+          <div class="demo-area" id="packet-demo">
+            <div class="node device">你的设备</div>
+            <div class="tunnel">
+              <div class="packet" id="demo-packet">数据包</div>
+              <div class="lock-icon">🔒</div>
+            </div>
+            <div class="node server">VPN 服务器</div>
+            <div class="node internet">互联网</div>
+          </div>
+          <button id="start-demo" class="primary-btn">开始演示</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 隧道与封装 -->
+    <section id="tunnel" class="section alt-bg">
+      <div class="container">
+        <h2>隧道、封装与加密</h2>
+        <div class="two-col">
+          <div>
+            <img src="media/a4bab159-85b3-49f5-9b73-b536cc1dfc76.jpg" alt="数据包封装示意图" class="responsive-img">
+          </div>
+          <div class="text-block">
+            <h3>什么是隧道？</h3>
+            <p>隧道是逻辑上的安全通道。物理上数据仍走公共互联网，但通过加密和封装，中间节点只能看到“去往 VPN 服务器的加密流量”，无法知道真实目的地和内容。</p>
+            <h3>封装（Encapsulation）</h3>
+            <p>把原始 IP 包当作“货物”，装进一个新的 IP 包里。新包的源地址是你的设备，目的地址是 VPN 服务器。原始包的地址信息被完全隐藏在加密内容中。</p>
+            <h3>加密（Encryption）</h3>
+            <p>现代 VPN 常用 AES-256-GCM 或 ChaCha20-Poly1305。它们既加密又提供完整性校验，防止篡改。加密后的数据对 ISP、公共 Wi-Fi 监听者都是乱码。</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <strong>重要区分：</strong> 封装解决“路由”问题（让数据能到达服务器），加密解决“隐私”问题（让中间人读不懂）。两者缺一不可。
+        </div>
+      </div>
+    </section>
+
+    <!-- 协议 -->
+    <section id="protocols" class="section">
+      <div class="container">
+        <h2>主流 VPN 协议对比</h2>
+        <div class="audio-player">
+          <button class="play-btn" data-audio="audio/protocols.mp3">▶ 播放协议讲解</button>
+          <span class="audio-status"></span>
+        </div>
+        <div class="diagram-box">
+          <img src="media/24a69fe7-e245-4341-bc83-2460b1935be5.jpg" alt="VPN 协议对比" class="responsive-img">
+        </div>
+        <div class="protocol-grid">
+          <div class="proto-card">
+            <h3>WireGuard</h3>
+            <ul>
+              <li>现代设计，代码量极小</li>
+              <li>使用 ChaCha20 + Poly1305</li>
+              <li>极快，延迟低</li>
+              <li>默认推荐协议</li>
+            </ul>
+          </div>
+          <div class="proto-card">
+            <h3>OpenVPN</h3>
+            <ul>
+              <li>成熟稳定，广泛支持</li>
+              <li>可基于 UDP 或 TCP</li>
+              <li>高度可配置</li>
+              <li>兼容性最好</li>
+            </ul>
+          </div>
+          <div class="proto-card">
+            <h3>IKEv2 / IPsec</h3>
+            <ul>
+              <li>移动设备友好</li>
+              <li>网络切换时快速重连</li>
+              <li>原生系统支持好</li>
+              <li>适合手机场景</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 测验 -->
+    <section id="quiz" class="section alt-bg">
+      <div class="container">
+        <h2>互动知识测验</h2>
+        <p class="section-desc">检验你的学习成果，答对会有即时反馈。</p>
+        <div id="quiz-container">
+          <!-- 由 JS 动态生成 -->
+        </div>
+        <div class="quiz-result" id="quiz-result" hidden>
+          <h3>测验完成！</h3>
+          <p id="score-text"></p>
+          <button id="retry-quiz" class="primary-btn">再测一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 建议 -->
+    <section id="tips" class="section">
+      <div class="container">
+        <h2>实用建议与注意事项</h2>
+        <div class="audio-player">
+          <button class="play-btn" data-audio="audio/tips.mp3">▶ 播放建议语音</button>
+          <span class="audio-status"></span>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>选择服务商</h3>
+            <p>优先选择有独立审计、明确无日志政策、支持现代协议（WireGuard）的提供商。避免完全免费的未知服务。</p>
+          </div>
+          <div class="tip-card">
+            <h3>加密标准</h3>
+            <p>确认使用 AES-256 或 ChaCha20，并开启完美前向保密（PFS）。避免过时的 PPTP、L2TP 等弱协议。</p>
+          </div>
+          <div class="tip-card">
+            <h3>使用场景</h3>
+            <p>公共 Wi-Fi、需要隐藏 IP、访问地区限制内容时特别有用。但记住 VPN 不是万能匿名工具。</p>
+          </div>
+          <div class="tip-card">
+            <h3>合法合规</h3>
+            <p>仅用于合法目的。不同国家和地区对 VPN 的使用有不同规定，请遵守当地法律。</p>
+          </div>
+        </div>
+        <div class="final-note">
+          <p>本站仅提供技术知识学习，不推荐或销售任何具体 VPN 产品。学习的目的是理解原理，做出明智选择。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>VPN 互动学习站 · 纯前端教学演示 · 2026</p>
+      <p class="small">内容基于公开技术资料整理，仅供学习交流</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
